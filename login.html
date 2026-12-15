@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in to your Alberto Watches collector account to track orders, register warranties, and manage servicing.">
+    <title>ALBERTO WATCHES | Client Sign In</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* =====================================
+           RESET & VARIABLES (MATCHING WEBSITE THEME)
+        ===================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --gold: #d4af37;
+            --gold-light: #e8ca78;
+            --dark-green: #0f2218;
+            --bg-primary: #080d09;
+            --bg-secondary: #0b140e;
+            --text-white: #ffffff;
+            --text-gray: #bdbdbd;
+            --border-gold: rgba(212, 175, 55, 0.25);
+            --error-red: #ff5c5c;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background:
+                radial-gradient(circle at 15% 15%, #12241a, transparent 35%),
+                radial-gradient(circle at 85% 85%, #0d1d14, transparent 40%),
+                var(--bg-primary);
+            color: var(--text-white);
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input {
+            font-family: inherit;
+        }
+
+        /* =====================================
+           NAVBAR (MATCHING ALL PAGES)
+        ===================================== */
+        .navbar {
+            width: 100%;
+            min-height: 92px;
+            padding: 15px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: rgba(8, 13, 9, 0.96);
+            border-bottom: 1px solid var(--border-gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-crest {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1.5px solid var(--gold);
+            background: radial-gradient(circle, #182b1f, #080d09);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .logo-text h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 5px;
+            color: #eeeeee;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #d5d5d5;
+            font-size: 13px;
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            left: 0;
+            bottom: -6px;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .login-link {
+            font-size: 13px;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .nav-btn {
+            color: var(--bg-primary);
+            background: var(--gold);
+            padding: 11px 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            border-radius: 3px;
+            transition: 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        /* =====================================
+           LOGIN CONTAINER
+        ===================================== */
+        .login-page {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 7%;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 1120px;
+            display: grid;
+            grid-template-columns: 45% 55%;
+            background: linear-gradient(155deg, #101913, #080d09);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+            animation: fadeUp 0.8s ease;
+        }
+
+        /* LEFT VISUAL PANEL (USING YOUR ACTUAL lux.jfif IMAGE) */
+        .login-visual {
+            position: relative;
+            padding: 50px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            background:
+                linear-gradient(
+                    to bottom,
+                    rgba(5, 11, 8, 0.55) 0%,
+                    rgba(5, 11, 8, 0.35) 45%,
+                    rgba(5, 11, 8, 0.94) 100%
+                ),
+                url("./image/lux.jfif") center/cover no-repeat;
+            border-right: 1px solid var(--border-gold);
+        }
+
+        .visual-top {
+            margin-top: 10px;
+        }
+
+        .crown-icon {
+            color: var(--gold);
+            font-size: 28px;
+            margin-bottom: 14px;
+        }
+
+        .visual-top h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 36px;
+            letter-spacing: 5px;
+            color: var(--text-white);
+            line-height: 1.15;
+        }
+
+        .visual-top span {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 6px;
+            color: var(--gold-light);
+            margin-top: 6px;
+        }
+
+        .visual-bottom {
+            border-top: 1px solid var(--border-gold);
+            padding-top: 22px;
+        }
+
+        .visual-bottom p {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            color: var(--gold-light);
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .visual-bottom small {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #cccccc;
+            text-transform: uppercase;
+        }
+
+        /* RIGHT FORM PANEL */
+        .login-content {
+            padding: 55px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--bg-secondary);
+        }
+
+        .form-subtitle {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .login-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 34px;
+            font-weight: 600;
+            color: var(--text-white);
+            margin-bottom: 8px;
+        }
+
+        .login-content h2 span {
+            color: var(--gold);
+        }
+
+        .description {
+            color: var(--text-gray);
+            font-size: 13.5px;
+            margin-bottom: 30px;
+        }
+
+        /* FORM FIELDS */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--gold-light);
+            font-size: 11px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box > i {
+            position: absolute;
+            top: 50%;
+            left: 16px;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 15px;
+        }
+
+        .input-box input {
+            width: 100%;
+            height: 50px;
+            padding: 12px 65px 12px 44px;
+            border: 1px solid rgba(212, 175, 55, 0.32);
+            border-radius: 4px;
+            background: var(--bg-primary);
+            color: var(--text-white);
+            font-size: 13.5px;
+            outline: none;
+            transition: 0.25s ease;
+        }
+
+        .input-box input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+        }
+
+        .input-box input::placeholder {
+            color: #777777;
+        }
+
+        .form-group.invalid .input-box input {
+            border-color: var(--error-red);
+            background: rgba(255, 92, 92, 0.05);
+        }
+
+        .error-msg {
+            color: var(--error-red);
+            font-size: 11px;
+            min-height: 16px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* SHOW / HIDE PASSWORD */
+        .toggle-btn {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: var(--gold-light);
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .toggle-btn:hover {
+            color: var(--gold);
+        }
+
+        /* OPTIONS */
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 4px 0 24px;
+            font-size: 12.5px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #d5d5d5;
+            cursor: pointer;
+        }
+
+        .remember input {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--gold);
+            cursor: pointer;
+        }
+
+        .options a {
+            color: var(--gold-light);
+            transition: 0.3s;
+        }
+
+        .options a:hover {
+            color: var(--gold);
+            text-decoration: underline;
+        }
+
+        /* SUBMIT BUTTON */
+        .submit-btn {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 4px;
+            background: linear-gradient(135deg, #d4af37, #b38928);
+            color: var(--bg-primary);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .login-status {
+            display: none;
+            margin-top: 16px;
+            padding: 12px 14px;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            font-size: 12.5px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        /* DIVIDER & SIGNUP LINK */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #777777;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin: 24px 0 18px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .signup-prompt {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 13px;
+        }
+
+        .signup-prompt a {
+            color: var(--gold);
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        .signup-prompt a:hover {
+            color: var(--gold-light);
+            text-decoration: underline;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #050806;
+            border-top: 1px solid var(--border-gold);
+            padding: 25px 7%;
+            text-align: center;
+            color: #777777;
+            font-size: 11px;
+            letter-spacing: 1.2px;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 920px) {
+            .login-wrapper {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+            }
+
+            .login-visual {
+                min-height: 270px;
+                border-right: none;
+                border-bottom: 1px solid var(--border-gold);
+                padding: 35px 25px;
+            }
+
+            .login-content {
+                padding: 40px 28px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 18px 5%;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .login-page {
+                padding: 30px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <div class="logo-crest">AW</div>
+            <div class="logo-text">
+                <h2>ALBERTO</h2>
+                <span>WATCHES</span>
+            </div>
+        </a>
+
+        <nav aria-label="Main Navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="collection.html">Collection</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html" class="login-link">Sign In</a>
+            <a href="signup.html" class="nav-btn">Create Account <span>↗</span></a>
+        </div>
+    </header>
+
+    <!-- LOGIN SECTION -->
+    <main class="login-page">
+        <div class="login-wrapper">
+
+            <!-- LEFT WATCH PANEL -->
+            <div class="login-visual">
+                <div class="visual-top">
+                    <div class="crown-icon">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <h1>ALBERTO</h1>
+                    <span>WATCHES</span>
+                </div>
+
+                <div class="visual-bottom">
+                    <p>Timeless Elegance,<br>Forever Yours</p>
+                    <small>5-Year International Warranty Portal</small>
+                </div>
+            </div>
+
+            <!-- RIGHT LOGIN FORM -->
+            <div class="login-content">
+                <p class="form-subtitle">COLLECTOR PORTAL</p>
+                <h2>Welcome <span>Back</span></h2>
+                <p class="description">
+                    Sign in to manage your timepiece warranty, service requests, and orders.
+                </p>
+
+                <form id="loginForm" novalidate>
+                    <div class="form-group" id="emailGroup">
+                        <label for="email">Email Address</label>
+                        <div class="input-box">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+                        </div>
+                        <small class="error-msg" id="emailError"></small>
+                    </div>
+
+                    <div class="form-group" id="passwordGroup">
+                        <label for="password">Password</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+                            <button type="button" class="toggle-btn" id="toggleBtn">Show</button>
+                        </div>
+                        <small class="error-msg" id="passwordError"></small>
+                    </div>
+
+                    <div class="options">
+                        <label class="remember">
+                            <input type="checkbox" id="rememberMe">
+                            Remember me
+                        </label>
+                        <a href="#">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Sign In to Account  <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <div class="login-status" id="loginStatus">
+                        Signed in successfully! Redirecting to your Alberto Watches collection...
+                    </div>
+                </form>
+
+                <div class="divider">OR</div>
+
+                <p class="signup-prompt">
+                    New to Alberto Watches?
+                    <a href="signup.html">Create an Account</a>
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 ALBERTO WATCHES. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script>
+        // SHOW / HIDE PASSWORD
+        const passwordInput = document.getElementById("password");
+        const toggleBtn = document.getElementById("toggleBtn");
+
+        toggleBtn.addEventListener("click", () => {
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                toggleBtn.textContent = "Hide";
+            } else {
+                passwordInput.type = "password";
+                toggleBtn.textContent = "Show";
+            }
+        });
+
+        // INLINE VALIDATION
+        const loginForm = document.getElementById("loginForm");
+        const emailInput = document.getElementById("email");
+
+        function setError(groupId, errorId, message) {
+            const group = document.getElementById(groupId);
+            const errorEl = document.getElementById(errorId);
+            if (message) {
+                group.classList.add("invalid");
+                errorEl.textContent = message;
+                return false;
+            } else {
+                group.classList.remove("invalid");
+                errorEl.textContent = "";
+                return true;
+            }
+        }
+
+        function validateEmail() {
+            const val = emailInput.value.trim();
+            if (val === "") {
+                return setError("emailGroup", "emailError", "Email address is required.");
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+                return setError("emailGroup", "emailError", "Please enter a valid email address.");
+            }
+            return setError("emailGroup", "emailError", "");
+        }
+
+        function validatePassword() {
+            const val = passwordInput.value;
+            if (val === "") {
+                return setError("passwordGroup", "passwordError", "Password is required.");
+            }
+            if (val.length < 6) {
+                return setError("passwordGroup", "passwordError", "Password must be at least 6 characters.");
+            }
+            return setError("passwordGroup", "passwordError", "");
+        }
+
+        emailInput.addEventListener("input", validateEmail);
+        passwordInput.addEventListener("input", validatePassword);
+
+        loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const isEmailOk = validateEmail();
+            const isPassOk = validatePassword();
+
+            if (isEmailOk && isPassOk) {
+                document.getElementById("loginStatus").style.display = "block";
+                setTimeout(() => {
+                    window.location.href = "collection.html";
+                }, 1200);
+            }
+        });
+    </script>
+
+</body>
+</html>
